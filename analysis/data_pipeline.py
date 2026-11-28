@@ -74,6 +74,8 @@ def clean_data(df):
     df["Genre"] = df["Genre"].replace("-1", pd.NA)
     df["Description"] = df["Description"].replace("-1", pd.NA)
     df["R Rating"] = df["R Rating"].replace(-1, pd.NA)
+    # Замінюємо некоректні значення на пропуски
+    df.replace("-1", pd.NA, inplace=True)
 
     df["R Rating"] = pd.to_numeric(
         df["R Rating"], errors="coerce"
@@ -87,6 +89,34 @@ def clean_data(df):
     df["No of Seasons"] = pd.to_numeric(
         df["No of Seasons"], errors="coerce"
     ).astype("Int64")
+
+    # Очищення жанрів
+    invalid_genres = [
+        "Netflix",
+        "Prime Video",
+        "Free Services",
+        "Hulu",
+        "HBO MAX"
+    ]
+
+    def clean_genre(value):
+        if pd.isna(value):
+            return pd.NA
+
+        genres = value.split(",")
+
+        genres = [
+            genre.strip()
+            for genre in genres
+            if not genre.strip().isdigit()
+            and genre.strip().lower() not in [
+                item.lower() for item in invalid_genres
+            ]
+        ]
+
+        return ",".join(genres) if genres else pd.NA
+
+    df["Genre"] = df["Genre"].apply(clean_genre)
 
     return df
 
