@@ -238,6 +238,20 @@ def check_anomalies(df):
         ].to_string(index=False)
     )
 
+    print("\nПеревірка кількості сезонів:")
+
+    print("Пропущені значення:")
+    print(df["No of Seasons"].isna().sum())
+
+    print("\nРозподіл сезонів:")
+    print(df["No of Seasons"].value_counts().sort_index())
+
+    print("\nНекоректні значення:")
+    print(df[
+        (df["No of Seasons"] <= 0) |
+        (df["No of Seasons"] > 100)
+    ][["Series Title", "No of Seasons"]])
+
 # Головна функція
 def main():
     df = load_data()

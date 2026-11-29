@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Platforms | TvShowsScope{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Streaming Platforms</h1>
+    <p>Explore streaming platforms and their content libraries.</p>
+</div>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Platforms</p>
+        <h2>{{ total_platforms }}</h2>
+        <span>Available platforms</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Total Assignments</p>
+        <h2>{{ "{:,}".format(total_assignments).replace(",", " ") }}</h2>
+        <span>Platform-show connections</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Most Popular</p>
+        <h2>{{ most_popular }}</h2>
+        <span>By number of shows</span>
+    </div>
+
+</section>
+
+<section class="chart-card">
+    <div id="platforms-chart"></div>
+</section>
+
+<section class="table-section">
+    <h2>Platform Statistics</h2>
+
+    <table class="shows-table">
+        <thead>
+            <tr>
+                <th>Platform</th>
+                <th>Number of Shows</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for platform, count in platform_data %}
+            <tr>
+                <td>{{ platform }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+<script>
+    const platformFigure = JSON.parse({{ chart | tojson }});
+
+    Plotly.newPlot(
+        "platforms-chart",
+        platformFigure.data,
+        platformFigure.layout,
+        { responsive: true }
+    );
+</script>
+
+{% endblock %}

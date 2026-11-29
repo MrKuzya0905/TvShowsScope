@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}About | TvShowsScope{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>About ShowsScope</h1>
+    <p>Discover the data behind your favorite shows.</p>
+</div>
+
+<section class="about-section">
+
+    <div class="chart-card about-card">
+        <h2>Project Overview</h2>
+        <p>
+            ShowsScope is a web-based data analytics application
+            designed to explore and analyze information about
+            television shows.
+        </p>
+        <p>
+            The application provides interactive visualizations,
+            statistical insights and tools for exploring a large
+            collection of shows.
+        </p>
+    </div>
+
+    <div class="chart-card about-card">
+        <h2>Project Goals</h2>
+        <ul>
+            <li>Analyze a large dataset of television shows.</li>
+            <li>Explore IMDb ratings and release years.</li>
+            <li>Compare genres and streaming platforms.</li>
+            <li>Present data through interactive charts.</li>
+            <li>Make information easy to explore and understand.</li>
+        </ul>
+    </div>
+
+    <div class="chart-card about-card">
+        <h2>Technologies Used</h2>
+        <div class="tech-list">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Plotly</span>
+            <span>SQLite</span>
+            <span>SQLAlchemy</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+        </div>
+    </div>
+
+    <div class="chart-card about-card">
+        <h2>Dataset</h2>
+        <p>
+            The project uses the Web Series Ultimate Edition
+            dataset from Kaggle.
+        </p>
+        <p>
+            The dataset contains information about more than
+            12,000 shows, including titles, release years,
+            genres, IMDb ratings and streaming platforms.
+        </p>
+        <a href="https://www.kaggle.com/datasets/amritvirsinghx/web-series-ultimate-edition"
+           target="_blank" rel="noopener noreferrer">
+            View Dataset on Kaggle
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

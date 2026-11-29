@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Genres | TvShowsScope{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <h1>Genres Analytics</h1>
+    <p>Explore the distribution of streaming shows by genre</p>
+</header>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Genres</p>
+        <h2>{{ total_genres }}</h2>
+        <span>Unique genres in dataset</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Total Genre Assignments</p>
+        <h2>{{ "{:,}".format(total_assignments).replace(",", " ") }}</h2>
+        <span>Genre occurrences across shows</span>
+    </div>
+
+</section>
+
+<section class="chart-card analytics-chart">
+    <div id="genres-chart"></div>
+</section>
+
+<section class="details-card genre-table-card">
+
+    <h2>Genre Statistics</h2>
+
+    <table class="shows-table">
+
+        <thead>
+            <tr>
+                <th>Genre</th>
+                <th>Number of Shows</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for genre, count in genre_data %}
+            <tr>
+                <td class="show-title">{{ genre }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</section>
+
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+<script>
+    const genreFigure = JSON.parse({{ chart | tojson }});
+
+    Plotly.newPlot(
+        "genres-chart",
+        genreFigure.data,
+        genreFigure.layout,
+        { responsive: true }
+    );
+</script>
+
+{% endblock %}

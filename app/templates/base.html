@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}TvShowsScope{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Shows<span>Scope</span></div>
+
+        <nav>
+            <a href="{{ url_for('__main__.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('__main__.shows') }}">Shows</a>
+            <a href="{{ url_for('__main__.genres') }}">Genres</a>
+            <a href="{{ url_for('__main__.platforms') }}">Platforms</a>
+            <a href="{{ url_for('__main__.about') }}">About</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            ShowsScope Analytics
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

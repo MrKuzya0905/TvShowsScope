@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ show.title }} | TvShowsScope{% endblock %}
+
+{% block content %}
+
+<header class="page-header details-header">
+
+    <div>
+        <a href="{{ url_for('__main__.shows') }}" class="back-link">
+            ← Back to Shows
+        </a>
+
+        <h1>{{ show.title }}</h1>
+
+        <p>Show Details and Information</p>
+    </div>
+
+</header>
+
+<section class="details-container">
+
+    <div class="details-main">
+
+        <div class="details-card overview-card">
+
+            <h2>Overview</h2>
+
+            <p class="show-description">
+                {{ show.description or "No description available." }}
+            </p>
+
+        </div>
+
+        <div class="details-card">
+
+            <h2>Show Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span>Release Year</span>
+                    <strong>{{ show.year_released or "—" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Seasons</span>
+                    <strong>{{ show.seasons or "—" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Content Rating</span>
+                    <strong>{{ show.content_rating or "—" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Genre</span>
+                    <strong>{{ show.genre or "—" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Streaming Platform</span>
+                    <strong>{{ show.streaming_platform or "—" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>R Rating</span>
+                    <strong>{{ show.r_rating if show.r_rating is not none else "—" }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <aside class="details-sidebar">
+
+        <div class="rating-card">
+
+            <span>IMDb Rating</span>
+
+            <h2>
+                {% if show.imdb_rating is not none %}
+                    ★ {{ show.imdb_rating }}
+                {% else %}
+                    —
+                {% endif %}
+            </h2>
+
+            <p>Audience rating</p>
+
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}

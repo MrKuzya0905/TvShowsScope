@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | TvShowsScope{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Overview of streaming series analytics</p>
+    </div>
+</header>
+
+<!-- Статистичні картки -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Shows</p>
+        <h2>{{ "{:,}".format(total_series).replace(",", " ") }}</h2>
+        <span>Shows in database</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Average IMDb Rating</p>
+        <h2>{{ avg_rating }}</h2>
+        <span>Average audience rating</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Average Seasons</p>
+        <h2>{{ avg_seasons }}</h2>
+        <span>Seasons per series</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Latest Release</p>
+        <h2>{{ latest_year }}</h2>
+        <span>Newest year in dataset</span>
+    </div>
+
+</section>
+
+<!-- Графіки -->
+<section class="charts-grid">
+
+    <div class="chart-card">
+        <div id="genre-chart"></div>
+    </div>
+
+    <div class="chart-card">
+        <div id="year-chart"></div>
+    </div>
+
+    <div class="chart-card">
+        <div id="platform-chart"></div>
+    </div>
+
+    <div class="chart-card">
+        <div id="rating-chart"></div>
+    </div>
+
+</section>
+
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+<script>
+    const graphs = {{ graphs | tojson }};
+
+    function renderChart(elementId, graphData) {
+        const figure = JSON.parse(graphData);
+
+        Plotly.newPlot(
+            elementId,
+            figure.data,
+            figure.layout,
+            {
+                responsive: true,
+                displayModeBar: true
+            }
+        );
+    }
+
+    renderChart("genre-chart", graphs.genres);
+    renderChart("year-chart", graphs.years);
+    renderChart("platform-chart", graphs.platforms);
+    renderChart("rating-chart", graphs.ratings);
+</script>
+
+{% endblock %}
