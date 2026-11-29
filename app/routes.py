@@ -1,9 +1,9 @@
-from flask import Blueprint, render_template, request, abort
+from flask import Blueprint, render_template, request, abort, redirect, url_for, flash, session
 from sqlalchemy import func, distinct
 from collections import Counter
 
 from app import db
-from app.models import Series
+from app.models import Series, User
 
 import plotly.express as px
 import plotly.utils
@@ -422,3 +422,89 @@ def platforms():
 @main.route("/about")
 def about():
     return render_template("about.html")
+
+# ==============================
+# REGISTRATION
+# ==============================
+
+@main.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        if not username or not email or not password:
+            flash("Please fill in all fields.", "error")
+
+        elif len(password) < 8:
+            flash("Password must contain at least 8 characters.", "error")
+
+        elif password != confirm_password:
+            flash("Passwords do not match.", "error")
+
+        elif User.query.filter_by(username=username).first():
+            flash("Username is already taken.", "error")
+
+        elif User.query.filter_by(email=email).first():
+            flash("Email is already registered.", "error")
+
+        else:
+            user = User(
+                username=username,
+                email=email
+            )
+
+            user.set_password(password)
+
+            db.session.add(user)
+            db.session.commit()
+
+            session["user_id"] = user.id
+            session["username"] = user.username
+
+            flash("Account created successfully!", "success")
+            return redirect(url_for("__main__.dashboard"))
+
+    return render_template("register.html")
+
+
+# ==============================
+# LOGIN
+# ==============================
+
+@main.route("/login", methods=["GET", "POST"])
+def login():
+
+    if request.method == "POST":
+        identifier = request.form.get("identifier", "").strip()
+        password = request.form.get("password", "")
+
+        user = User.query.filter(
+            (User.username == identifier) |
+            (User.email == identifier.lower())
+        ).first()
+
+        if user and user.check_password(password):
+            session["user_id"] = user.id
+            session["username"] = user.username
+
+            flash("Welcome back!", "success")
+            return redirect(url_for("__main__.dashboard"))
+
+        flash("Invalid username, email or password.", "error")
+
+    return render_template("login.html")
+
+
+# ==============================
+# LOGOUT
+# ==============================
+
+@main.route("/logout")
+def logout():
+    session.clear()
+    flash("You have been logged out.", "success")
+    return redirect(url_for("__main__.dashboard"))

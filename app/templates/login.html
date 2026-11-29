@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Login | TvShowsScope{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h1>Welcome Back</h1>
+        <p>Login to your SeriesScope account.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="auth-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Username or Email</label>
+            <input type="text" name="identifier"
+                   placeholder="Enter username or email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="{{ url_for('__main__.register') }}">Register</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

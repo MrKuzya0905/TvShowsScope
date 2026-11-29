@@ -21,6 +21,13 @@
             <a href="{{ url_for('__main__.genres') }}">Genres</a>
             <a href="{{ url_for('__main__.platforms') }}">Platforms</a>
             <a href="{{ url_for('__main__.about') }}">About</a>
+            {% if session.get('username') %}
+                <span>Welcome, {{ session.get('username') }}</span>
+                <a href="{{ url_for('__main__.logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('__main__.login') }}">Login</a>
+                <a href="{{ url_for('__main__.register') }}">Register</a>
+            {% endif %}
         </nav>
 
         <div class="sidebar-footer">
